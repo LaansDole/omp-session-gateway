@@ -30,7 +30,7 @@ Finding a session and using a session travel over different networks.
 - **Session path:** phone to OMP, through OMP's relay. It carries the encrypted conversation. The gateway is not on this path.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph phone["Phone"]
         pwa["OMP Sessions web app"]
     end
