@@ -21,6 +21,7 @@ Use this index to find the right guide, contract, or runbook for OMP Session Gat
 ## Build on it
 
 - [Contributing](../CONTRIBUTING.md) — set up a development checkout, build from source, run pre-pull-request checks, and submit changes
+- [System design](SYSTEM_DESIGN.md) — start here for the whole system on one page: diagrams of how a phone finds, opens, and steers a session, plus security layers, failure behavior, and tradeoffs
 - [Architecture](ARCHITECTURE.md) — learn how the daemon, OMP discovery poller, multi-host and alert coordinators, **OMP Sessions** web app, and installer fit together
 - [Protocol contracts](PROTOCOL.md) — look up OMP local discovery queries and the browser HTTP, Server-Sent Events (SSE), cross-origin, remote-alert, and session-creation wire contracts
 - [Mainline OMP integration](OMP_INTEGRATION.md) — check what the gateway reads from stock OMP (`>= 18.1.20`), discovery directory rules, and how OMP runs or starts inside Tern
