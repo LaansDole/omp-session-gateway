@@ -1,0 +1,38 @@
+// The tailnet: who hands out keys and rules, and how packets travel between
+// the two devices. Dashed is setup, solid is traffic.
+diagram  title: "Inside the tailnet"
+
+style  dim      text: (color: theme-muted, size: small)
+style  traffic  fill: theme-primary-subtle                   border: #3f9a5a  line: (color: #3f9a5a, thickness: thick)
+style  relayed  fill: theme-page                             border: #3f9a5a  line: #3f9a5a
+style  setup    line: (color: theme-muted, pattern: dashed)
+default edge  text: (size: small, color: theme-text)
+
+// --- The two devices --------------------------------------------------------
+node  phone      "Your phone" (inside bottom)                                                     badge: smartphone
+node  phone.ts   "Tailscale app / [dim]its own private key[/dim] / [dim]address 100.x.y.z[/dim]"  height: 8                width: 19  style: traffic
+node  phone.app  "OMP Sessions / [dim]opens https://[/dim] / [dim]host.example.ts.net[/dim]"      below phone.ts (gap: 7)  width: 19
+
+node  computer        "Your computer" (inside bottom)                                                                                badge: laptop               right of phone (gap: 26)  top even with phone
+node  computer.ts     "Tailscale / [dim]its own private key[/dim] / [dim]address 100.x.y.z[/dim] / [dim]applies access rules[/dim]"  width: 19                   height: 8                 style: traffic
+node  computer.serve  "Tailscale Serve / [dim]answers as[/dim] / [dim]host.example.ts.net[/dim]"                                     below computer.ts (gap: 7)  width: 19
+
+// --- Tailscale's service, above; it is never on the traffic path ------------
+node  control  "Tailscale coordination service / [dim]public keys, addresses, names, access rules[/dim] / [dim]never carries your traffic[/dim]"  width: 34                 above phone and computer (gap: 9)
+node  idp      "Your sign-in provider"                                                                                                            left of control (gap: 7)
+
+// --- Between the devices ----------------------------------------------------
+guide point  middle  between phone.ts and computer.ts
+node  derp  "Tailscale relay (DERP) / [dim]sees encrypted packets only[/dim]"  5 below middle             shape: pill               width: 21  style: relayed
+node  acme  "Let's Encrypt"                                                    left of computer (gap: 9)  even with computer.serve  width: 13
+
+edge  idp -> control          style: setup
+edge  control -> phone.ts     style: setup  from: bottom  to: top  line: (path: square, corners: rounded)
+edge  control -> computer.ts  style: setup  from: bottom  to: top  line: (path: square, corners: rounded)
+
+edge  phone.ts <-> computer.ts        "direct, whenever possible" (above edge)  style: traffic
+edge  phone.ts <-> derp               style: relayed
+edge  derp <-> computer.ts            style: relayed
+edge  acme -> computer.serve          "certificate" (above edge)                style: setup
+edge  phone.app <-> phone.ts          style: traffic
+edge  computer.ts <-> computer.serve  style: traffic

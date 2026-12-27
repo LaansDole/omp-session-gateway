@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="985" height="602" viewBox="0 0 985 602" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', 'Liberation Mono', 'Courier New', monospace" font-size="14px">
+  <title>Inside the tailnet</title>
+  <defs>
+    <marker id="rb13c3b98-arrow-8b8b8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8b8b"/>
+    </marker>
+    <marker id="rb13c3b98-arrow-3f9a5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3f9a5a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="985" height="602" fill="#111111"/>
+  <path d="M129 227 H369 a8 8 0 0 1 8 8 V554 a8 8 0 0 1 -8 8 H129 a8 8 0 0 1 -8 -8 V235 a8 8 0 0 1 8 -8 Z" fill="#191920" stroke="#25242f"/>
+  <text x="182" y="533.9" fill="#d9d9d9" text-anchor="start">Your phone</text>
+  <svg x="278" y="510" width="38" height="38" color="#8d8d8e" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>
+  </svg>
+  <path d="M143 241 H355 a8 8 0 0 1 8 8 V329 a8 8 0 0 1 -8 8 H143 a8 8 0 0 1 -8 -8 V249 a8 8 0 0 1 8 -8 Z" fill="#142814" stroke="#3f9a5a"/>
+  <text x="249" y="277.9" fill="#d9d9d9" text-anchor="middle">Tailscale app</text>
+  <text x="249" y="294.7" fill="#8b8b8b" font-size="12px" text-anchor="middle">its own private key</text>
+  <text x="249" y="310.7" fill="#8b8b8b" font-size="12px" text-anchor="middle">address 100.x.y.z</text>
+  <path d="M143 421 H355 a8 8 0 0 1 8 8 V492 a8 8 0 0 1 -8 8 H143 a8 8 0 0 1 -8 -8 V429 a8 8 0 0 1 8 -8 Z" fill="#191728" stroke="#4f5367"/>
+  <text x="249" y="449.4" fill="#d9d9d9" text-anchor="middle">OMP Sessions</text>
+  <text x="249" y="466.2" fill="#8b8b8b" font-size="12px" text-anchor="middle">opens https://</text>
+  <text x="249" y="482.2" fill="#8b8b8b" font-size="12px" text-anchor="middle">host.example.ts.net</text>
+  <path d="M697 227 H937 a8 8 0 0 1 8 8 V554 a8 8 0 0 1 -8 8 H697 a8 8 0 0 1 -8 -8 V235 a8 8 0 0 1 8 -8 Z" fill="#191920" stroke="#25242f"/>
+  <text x="737" y="533.9" fill="#d9d9d9" text-anchor="start">Your computer</text>
+  <svg x="859" y="510" width="38" height="38" color="#8d8d8e" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/>
+  </svg>
+  <path d="M711 241 H923 a8 8 0 0 1 8 8 V329 a8 8 0 0 1 -8 8 H711 a8 8 0 0 1 -8 -8 V249 a8 8 0 0 1 8 -8 Z" fill="#142814" stroke="#3f9a5a"/>
+  <text x="817" y="269.9" fill="#d9d9d9" text-anchor="middle">Tailscale</text>
+  <text x="817" y="286.7" fill="#8b8b8b" font-size="12px" text-anchor="middle">its own private key</text>
+  <text x="817" y="302.7" fill="#8b8b8b" font-size="12px" text-anchor="middle">address 100.x.y.z</text>
+  <text x="817" y="318.7" fill="#8b8b8b" font-size="12px" text-anchor="middle">applies access rules</text>
+  <path d="M711 421 H923 a8 8 0 0 1 8 8 V492 a8 8 0 0 1 -8 8 H711 a8 8 0 0 1 -8 -8 V429 a8 8 0 0 1 8 -8 Z" fill="#191728" stroke="#4f5367"/>
+  <text x="817" y="449.4" fill="#d9d9d9" text-anchor="middle">Tailscale Serve</text>
+  <text x="817" y="466.2" fill="#8b8b8b" font-size="12px" text-anchor="middle">answers as</text>
+  <text x="817" y="482.2" fill="#8b8b8b" font-size="12px" text-anchor="middle">host.example.ts.net</text>
+  <path d="M337 40 H729 a8 8 0 0 1 8 8 V111 a8 8 0 0 1 -8 8 H337 a8 8 0 0 1 -8 -8 V48 a8 8 0 0 1 8 -8 Z" fill="#191728" stroke="#4f5367"/>
+  <text x="533" y="68.4" fill="#d9d9d9" text-anchor="middle">Tailscale coordination service</text>
+  <text x="533" y="85.2" fill="#8b8b8b" font-size="12px" text-anchor="middle">public keys, addresses, names, access rules</text>
+  <text x="533" y="101.2" fill="#8b8b8b" font-size="12px" text-anchor="middle">never carries your traffic</text>
+  <path d="M48 56 H237 a8 8 0 0 1 8 8 V95 a8 8 0 0 1 -8 8 H48 a8 8 0 0 1 -8 -8 V64 a8 8 0 0 1 8 -8 Z" fill="#191728" stroke="#4f5367"/>
+  <text x="142.5" y="84.4" fill="#d9d9d9" text-anchor="middle">Your sign-in provider</text>
+  <path d="M438.5 349 H627.5 A31.5 31.5 0 0 1 627.5 412 H438.5 A31.5 31.5 0 0 1 438.5 349 Z" fill="#111111" stroke="#3f9a5a"/>
+  <text x="533" y="377.4" fill="#d9d9d9" text-anchor="middle">Tailscale relay (DERP)</text>
+  <text x="533" y="394.2" fill="#8b8b8b" font-size="12px" text-anchor="middle">sees encrypted packets only</text>
+  <path d="M433 437 H573 a8 8 0 0 1 8 8 V476 a8 8 0 0 1 -8 8 H433 a8 8 0 0 1 -8 -8 V445 a8 8 0 0 1 8 -8 Z" fill="#191728" stroke="#4f5367"/>
+  <text x="503" y="465.4" fill="#d9d9d9" text-anchor="middle">Let's Encrypt</text>
+  <line x1="245" y1="79.5" x2="329" y2="79.5" stroke="#8b8b8b" stroke-width="1.6" stroke-dasharray="6.4 4.8" marker-end="url(#rb13c3b98-arrow-8b8b8b)"/>
+  <path d="M 465 119 L 465 160 C 465 171.05, 456.05 180, 445 180 L 269 180 C 257.95 180, 249 188.95, 249 200 L 249 241" fill="none" stroke="#8b8b8b" stroke-width="1.6" stroke-dasharray="6.4 4.8" marker-end="url(#rb13c3b98-arrow-8b8b8b)"/>
+  <path d="M 601 119 L 601 160 C 601 171.05, 609.95 180, 621 180 L 797 180 C 808.05 180, 817 188.95, 817 200 L 817 241" fill="none" stroke="#8b8b8b" stroke-width="1.6" stroke-dasharray="6.4 4.8" marker-end="url(#rb13c3b98-arrow-8b8b8b)"/>
+  <line x1="363" y1="273" x2="703" y2="273" stroke="#3f9a5a" stroke-width="3.2" marker-end="url(#rb13c3b98-arrow-3f9a5a)" marker-start="url(#rb13c3b98-arrow-3f9a5a)"/>
+  <rect x="438" y="251" width="190" height="16" fill="#111111"/>
+  <g font-size="12px">
+  <text x="533" y="263.2" fill="#d9d9d9" text-anchor="middle">direct, whenever possible</text>
+  </g>
+  <line x1="363" y1="305" x2="491" y2="349" stroke="#3f9a5a" stroke-width="1.6" marker-end="url(#rb13c3b98-arrow-3f9a5a)" marker-start="url(#rb13c3b98-arrow-3f9a5a)"/>
+  <line x1="575" y1="349" x2="703" y2="305" stroke="#3f9a5a" stroke-width="1.6" marker-end="url(#rb13c3b98-arrow-3f9a5a)" marker-start="url(#rb13c3b98-arrow-3f9a5a)"/>
+  <line x1="581" y1="460.5" x2="703" y2="460.5" stroke="#8b8b8b" stroke-width="1.6" stroke-dasharray="6.4 4.8" marker-end="url(#rb13c3b98-arrow-8b8b8b)"/>
+  <rect x="597" y="438.5" width="90" height="16" fill="#111111"/>
+  <g font-size="12px">
+  <text x="642" y="450.7" fill="#d9d9d9" text-anchor="middle">certificate</text>
+  </g>
+  <line x1="249" y1="421" x2="249" y2="337" stroke="#3f9a5a" stroke-width="3.2" marker-end="url(#rb13c3b98-arrow-3f9a5a)" marker-start="url(#rb13c3b98-arrow-3f9a5a)"/>
+  <line x1="817" y1="337" x2="817" y2="421" stroke="#3f9a5a" stroke-width="3.2" marker-end="url(#rb13c3b98-arrow-3f9a5a)" marker-start="url(#rb13c3b98-arrow-3f9a5a)"/>
+</svg>

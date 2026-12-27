@@ -1,0 +1,31 @@
+// What Tailscale Serve does to one request, and what the gateway receives.
+diagram  title: "The proxy: what Tailscale Serve changes"
+
+style  dim      text: (color: theme-muted, size: small)
+style  small    text: (size: small)
+style  bad      text: (color: #d2904e, size: small)
+style  good     text: (color: #3f9a5a, size: small)
+style  path     fill: theme-primary-subtle                border: #3f9a5a  line: (color: #3f9a5a, thickness: thick)
+style  request  shape: table (column-styles: dim, small)
+style  plain    fill: theme-page
+default edge  text: (size: small, color: theme-text)
+
+node  serve        "Tailscale Serve, on your computer" (inside top)  layout: row (gap: 1)  style: path
+node  serve.tls    "1. Ends / HTTPS"                                 width: 13             style: plain
+node  serve.strip  "2. Deletes / identity headers"                   width: 14             style: plain
+node  serve.who    "3. Looks up / who is calling"                    width: 13             style: plain
+node  serve.stamp  "4. Writes the / real headers"                    width: 13             style: plain
+node  serve.dial   "5. Calls / 127.0.0.1:4317"                       width: 13             style: plain
+
+node  before        "What the phone sends"                                     above serve (gap: 6)  style: request
+node  before.host   "Host | host.example.ts.net"
+node  before.login  "Tailscale-User-Login | [bad]anything, even forged[/bad]"
+node  before.from   "X-Forwarded-For | [bad]anything, even forged[/bad]"
+
+node  after        "What omp-gatewayd receives"                             below serve (gap: 6)  style: request
+node  after.host   "Host | host.example.ts.net"
+node  after.login  "Tailscale-User-Login | [good]you@example.com[/good]"
+node  after.from   "X-Forwarded-For | [good]100.x.y.z, one address[/good]"
+
+edge  before -> serve  "HTTPS, over the tailnet" (right of edge)                style: path
+edge  serve -> after   "plain HTTP, never leaves the computer" (right of edge)  style: path

@@ -1,0 +1,44 @@
+// Inside omp-gatewayd. Requests come in at the top; session data comes up
+// from the bottom.
+diagram  title: "Inside omp-gatewayd"
+
+style  dim      text: (color: theme-muted, size: small)
+style  path     fill: theme-primary-subtle                  border: #3f9a5a                          line: (color: #3f9a5a, thickness: thick)
+style  talking  border: (color: #4f8fe0, thickness: thick)
+style  alert    border: #d2904e                             line: (color: #d2904e, pattern: dashed)
+style  plain    fill: theme-page
+default edge  text: (size: small, color: theme-text)
+
+node  gw               "omp-gatewayd" (inside top, align: left)
+node  gw.checks        "Every request passes these in order, or gets 403" (inside top)  layout: row (gap: 1)  style: path
+node  gw.checks.site   "1. Not sent by / another website"                               width: 13             style: plain
+node  gw.checks.loop   "2. Came from / this computer"                                   width: 13             style: plain
+node  gw.checks.tun    "3. Tailscale / tunnel is up"                                    width: 13             style: plain
+node  gw.checks.hop    "4. No other / proxy marks"                                      width: 13             style: plain
+node  gw.checks.login  "5. Login is / allowed"                                          width: 13             style: plain
+
+node  gw.routes        "Then one of these answers" (inside top)                               layout: row (gap: 3)  fill: theme-page  border: theme-border  below gw.checks (gap: 6)
+node  gw.routes.files  "App files"                                                            width: 12             height: 7
+node  gw.routes.open   "Open a session / [dim]own page only,[/dim] / [dim]20 a minute[/dim]"  width: 16             height: 7         style: path
+node  gw.routes.list   "Session list / [dim]and live updates[/dim]"                           width: 16             height: 7         style: path
+node  gw.routes.push   "Alert settings"                                                       width: 16             height: 7         style: alert
+
+node  gw.registry  "Session registry / [dim]memory only, no links[/dim]"  width: 16  height: 6                   below gw.routes.list (gap: 6)  style: path
+node  gw.broker    "Launch broker / [dim]checks generation[/dim]"         width: 16  height: 6                   below gw.routes.open (gap: 6)  style: path
+node  gw.alerts    "Push service / [dim]alerts on Needs you[/dim]"        width: 16  height: 6                   below gw.routes.push (gap: 6)  style: alert
+node  gw.poller    "Poller / [dim]every 10 s[/dim]"                       width: 16  below gw.registry (gap: 5)  style: path
+
+node  serve   "Tailscale Serve"                                                                    above gw (gap: 5)  width: 20                 style: path
+node  omp     "omp / [dim]discovery files, and one private[/dim] / [dim]socket per session[/dim]"  badge: terminal    style: talking            top 7 below gw.poller bottom  left even with gw.broker  right even with gw.registry
+node  vendor  "Browser push / service"                                                             even with omp      left even with gw.alerts  right even with gw.alerts     style: alert
+
+edge  serve -> gw.checks             straight down                         style: path
+edge  gw.checks -> gw.routes         style: path
+edge  gw.registry -> gw.routes.list  style: path
+edge  gw.poller -> gw.registry       style: path
+edge  gw.poller <- omp               "details" (right of edge)             straight down  style: path
+edge  gw.routes.open <-> gw.broker   style: path
+edge  gw.broker <-> omp              "one link / per tap" (right of edge)  straight down  style: path
+edge  gw.routes.push -> gw.alerts    style: alert
+edge  gw.registry -> gw.alerts       style: alert
+edge  gw.alerts -> vendor            straight down                         style: alert

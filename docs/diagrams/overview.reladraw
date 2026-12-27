@@ -11,7 +11,7 @@ default edge  text: (size: small, color: theme-text)
 // --- Your computer ----------------------------------------------------------
 node  computer            "Your computer" (inside top)                                                                                 badge: laptop
 node  computer.gateway    "omp-gatewayd / [dim]127.0.0.1:4317 only[/dim] / [dim]checks your login[/dim] / [dim]stores no links[/dim]"  width: 17                             style: finding
-node  computer.serve      "Tailscale Serve / [dim]private HTTPS[/dim]"                                                                 above computer.gateway                width: 17       style: finding
+node  computer.serve      "Tailscale Serve / [dim]the only proxy[/dim]"                                                                above computer.gateway                width: 17       style: finding
 node  computer.discovery  "Local discovery / [dim]session details,[/dim] / [dim]a link only on tap[/dim]"                              right of computer.gateway (gap: 9)    width: 17
 node  computer.omp        "omp / [dim]in your terminal[/dim] / [dim]runs the agent[/dim] / [dim]and its tools[/dim]"                   right of computer.discovery (gap: 9)  width: 15       badge: terminal  style: talking
 
