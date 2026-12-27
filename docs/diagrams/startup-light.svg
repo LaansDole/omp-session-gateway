@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="937" height="265" viewBox="0 0 937 265" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', 'Liberation Mono', 'Courier New', monospace" font-size="14px">
+  <title>What starts what</title>
+  <defs>
+    <marker id="rda5cf39a-arrow-7c83a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c83a0"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="937" height="265" fill="#ffffff"/>
+  <path d="M48 40 H197 a8 8 0 0 1 8 8 V79 a8 8 0 0 1 -8 8 H48 a8 8 0 0 1 -8 -8 V48 a8 8 0 0 1 8 -8 Z" fill="#cedfd0" stroke="#3a7d44"/>
+  <text x="122.5" y="68.4" fill="#1f2328" text-anchor="middle">You log in</text>
+  <path d="M48 101 H197 a8 8 0 0 1 8 8 V156 a8 8 0 0 1 -8 8 H48 a8 8 0 0 1 -8 -8 V109 a8 8 0 0 1 8 -8 Z" fill="#cedfd0" stroke="#3a7d44"/>
+  <text x="122.5" y="129.4" fill="#1f2328" text-anchor="middle">Tailscale starts</text>
+  <text x="122.5" y="146.2" fill="#6e7781" font-size="12px" text-anchor="middle">at login or by hand</text>
+  <path d="M48 178 H197 a8 8 0 0 1 8 8 V217 a8 8 0 0 1 -8 8 H48 a8 8 0 0 1 -8 -8 V186 a8 8 0 0 1 8 -8 Z" fill="#cedfd0" stroke="#3a7d44"/>
+  <text x="122.5" y="206.4" fill="#1f2328" text-anchor="middle">You run omp</text>
+  <path d="M309 40 H581 a8 8 0 0 1 8 8 V79 a8 8 0 0 1 -8 8 H309 a8 8 0 0 1 -8 -8 V48 a8 8 0 0 1 8 -8 Z" fill="#eef0f7" stroke="#8a90a8"/>
+  <text x="445" y="68.4" fill="#1f2328" text-anchor="middle">omp-gatewayd starts</text>
+  <path d="M309 99.5 H581 a8 8 0 0 1 8 8 V157.5 a8 8 0 0 1 -8 8 H309 a8 8 0 0 1 -8 -8 V107.5 a8 8 0 0 1 8 -8 Z" fill="#eef0f7" stroke="#8a90a8"/>
+  <text x="445" y="127.9" fill="#1f2328" text-anchor="middle">Saved Serve mapping</text>
+  <text x="445" y="146.9" fill="#1f2328" text-anchor="middle">is active again</text>
+  <path d="M309 178 H581 a8 8 0 0 1 8 8 V217 a8 8 0 0 1 -8 8 H309 a8 8 0 0 1 -8 -8 V186 a8 8 0 0 1 8 -8 Z" fill="#eef0f7" stroke="#8a90a8"/>
+  <text x="445" y="206.4" fill="#1f2328" text-anchor="middle">Session shares itself</text>
+  <path d="M717 99.5 H889 a8 8 0 0 1 8 8 V157.5 a8 8 0 0 1 -8 8 H717 a8 8 0 0 1 -8 -8 V107.5 a8 8 0 0 1 8 -8 Z" fill="#eef0f7" stroke="#8a90a8"/>
+  <text x="778" y="127.9" fill="#1f2328" text-anchor="middle">Session is on</text>
+  <text x="778" y="146.9" fill="#1f2328" text-anchor="middle">your phone</text>
+  <svg x="845" y="113.5" width="38" height="38" color="#57606a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>
+  </svg>
+  <line x1="205" y1="63.5" x2="301" y2="63.5" stroke="#7c83a0" stroke-width="1.6" marker-end="url(#rda5cf39a-arrow-7c83a0)"/>
+  <line x1="205" y1="132.5" x2="301" y2="132.5" stroke="#7c83a0" stroke-width="1.6" marker-end="url(#rda5cf39a-arrow-7c83a0)"/>
+  <line x1="205" y1="201.5" x2="301" y2="201.5" stroke="#7c83a0" stroke-width="1.6" marker-end="url(#rda5cf39a-arrow-7c83a0)"/>
+  <path d="M 589 63.5 L 629 63.5 C 640.05 63.5, 649 72.45, 649 83.5 L 649 96 C 649 107.05, 657.95 116, 669 116 L 709 116" fill="none" stroke="#7c83a0" stroke-width="1.6" marker-end="url(#rda5cf39a-arrow-7c83a0)"/>
+  <line x1="589" y1="132.5" x2="709" y2="132.5" stroke="#7c83a0" stroke-width="1.6" marker-end="url(#rda5cf39a-arrow-7c83a0)"/>
+  <path d="M 589 201.5 L 629 201.5 C 640.05 201.5, 649 192.55, 649 181.5 L 649 169 C 649 157.95, 657.95 149, 669 149 L 709 149" fill="none" stroke="#7c83a0" stroke-width="1.6" marker-end="url(#rda5cf39a-arrow-7c83a0)"/>
+</svg>

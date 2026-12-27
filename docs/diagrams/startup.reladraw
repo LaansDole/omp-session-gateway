@@ -1,0 +1,24 @@
+// What has to be running, and what starts by itself.
+diagram  title: "What starts what"
+
+style  dim  text: (color: theme-muted, size: small)
+style  you  fill: theme-primary-subtle               border: theme-primary
+default edge  line: (path: square, corners: rounded)
+
+node  acts        ""                                                   shape: none  layout: column (widths: match)
+node  acts.login  "You log in"                                         style: you
+node  acts.tail   "Tailscale starts / [dim]at login or by hand[/dim]"  style: you
+node  acts.run    "You run omp"                                        style: you
+
+node  gateway  "omp-gatewayd starts"                    width: 24  right of acts (gap: 8)  even with acts.login
+node  share    "Saved Serve mapping / is active again"  width: 24  right of acts (gap: 8)  even with acts.tail
+node  session  "Session shares itself"                  width: 24  right of acts (gap: 8)  even with acts.run
+
+node  card  "Session is on / your phone"  badge: smartphone  right of share (gap: 10)
+
+edge  acts.login -> gateway
+edge  acts.tail -> share
+edge  acts.run -> session
+edge  gateway -> card        from: right  to: left
+edge  share -> card          from: right  to: left
+edge  session -> card        from: right  to: left

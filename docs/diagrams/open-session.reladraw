@@ -1,0 +1,38 @@
+// Opening one session. Time runs down; each column is one program.
+diagram  title: "What happens when you tap Control"
+
+style  dim      text: (color: theme-muted, size: small)
+style  finding  fill: theme-primary-subtle                    border: #3f9a5a  line: #3f9a5a
+style  talking  border: (color: #4f8fe0, thickness: thick)    line: #4f8fe0
+style  step     text: (size: small)
+style  reply    line: (color: #3f9a5a, pattern: dashed)
+style  life     line: (color: theme-border, thickness: thin)
+default edge  text: (size: small, color: theme-text)
+
+node  app      "OMP Sessions / [dim]on the phone[/dim]"       width: 16                          height: 5  style: finding
+node  gateway  "omp-gatewayd / [dim]behind Tailscale[/dim]"   center 23 right of app center      width: 16  height: 5       style: finding
+node  omp      "omp / [dim]in the terminal[/dim]"             center 23 right of gateway center  width: 16  height: 5       style: talking
+node  relay    "OMP relay / [dim]sees ciphertext only[/dim]"  center 19 right of omp center      width: 17  height: 5       style: talking
+
+// Lifelines end on points at one depth, so equal fractions are level.
+guide point  app_end      44 below app bottom-center
+guide point  gateway_end  44 below gateway bottom-center
+guide point  omp_end      44 below omp bottom-center
+guide point  relay_end    44 below relay bottom-center
+edge  a app -- app_end          from: bottom-center  style: life
+edge  g gateway -- gateway_end  from: bottom-center  style: life
+edge  o omp -- omp_end          from: bottom-center  style: life
+edge  r relay -- relay_end      from: bottom-center  style: life
+
+// The middle of the first gap, where a text clears every lifeline.
+guide point  gap_one  between app and gateway
+
+node  tap  "you tap Control"  on a at 10/120  style: step  fill: theme-page
+edge  a -> g  "session and generation" (above edge)  from: at 30/120  to: at 30/120  style: finding
+node  check  "checks login, origin, / rate, generation"  on g at 46/120  style: step  fill: theme-page
+edge  g -> o   "asks for one link" (above edge)                       from: at 60/120   to: at 60/120   style: finding
+edge  o -> g   "link" (above edge)                                    from: at 70/120   to: at 70/120   style: reply
+edge  g -> a   "link, never stored" (above edge)                      from: at 80/120   to: at 80/120   style: reply
+edge  a <-> r  "encrypted session" (above edge, x even with gap_one)  from: at 91/120   to: at 91/120   style: talking
+edge  o <-> r  "encrypted" (above edge)                               from: at 102/120  to: at 102/120  style: talking
+node  tools  "tools run here, / on your computer"  on o at 114/120  style: step  fill: theme-page

@@ -1,0 +1,36 @@
+// The whole system. Two lanes run from the phone to the computer: the left one
+// finds sessions, the right one carries the conversation.
+diagram  title: "How a phone reaches an omp session"
+
+style  dim      text: (color: theme-muted, size: small)
+style  finding  fill: theme-primary-subtle                  border: #3f9a5a                           line: (color: #3f9a5a, thickness: thick)
+style  talking  border: (color: #4f8fe0, thickness: thick)  line: (color: #4f8fe0, thickness: thick)
+style  alert    border: #d2904e                             line: (color: #d2904e, pattern: dashed)
+default edge  text: (size: small, color: theme-text)
+
+// --- Your computer ----------------------------------------------------------
+node  computer            "Your computer" (inside top)                                                                                 badge: laptop
+node  computer.gateway    "omp-gatewayd / [dim]127.0.0.1:4317 only[/dim] / [dim]checks your login[/dim] / [dim]stores no links[/dim]"  width: 17                             style: finding
+node  computer.serve      "Tailscale Serve / [dim]private HTTPS[/dim]"                                                                 above computer.gateway                width: 17       style: finding
+node  computer.discovery  "Local discovery / [dim]session details,[/dim] / [dim]a link only on tap[/dim]"                              right of computer.gateway (gap: 9)    width: 17
+node  computer.omp        "omp / [dim]in your terminal[/dim] / [dim]runs the agent[/dim] / [dim]and its tools[/dim]"                   right of computer.discovery (gap: 9)  width: 15       badge: terminal  style: talking
+
+// --- The networks between ---------------------------------------------------
+node  tailnet  "Your tailnet / [dim]your devices only[/dim]"  14 above computer.serve   width: 17          shape: pill   style: finding
+node  relay    "OMP relay / [dim]sees ciphertext only[/dim]"  above computer.omp        even with tailnet  width: 19     shape: pill     style: talking
+node  push     "Browser push / service"                       left of tailnet (gap: 5)  even with tailnet  style: alert
+
+// --- The phone --------------------------------------------------------------
+node  phone  "Your phone / [dim]OMP Sessions web app[/dim]"  badge: smartphone  bottom 9 above tailnet top  left even with push  right even with relay
+
+edge  tailnet <-> phone                       "1. session list, / one link per tap" (right of edge, size: normal)  straight up     style: finding
+edge  tailnet <-> computer.serve              straight down                                                        style: finding
+edge  computer.serve <-> computer.gateway     style: finding
+edge  computer.gateway -> computer.discovery  "reads / every 10 s" (above edge)                                    style: finding
+edge  computer.omp -> computer.discovery      "publishes / itself" (above edge)
+
+edge  relay <-> phone         "2. encrypted / conversation" (left of edge, size: normal)  straight up     style: talking
+edge  relay <-> computer.omp  straight down                                               style: talking
+
+edge  computer.gateway -> push  "alerts" (on: longest level)  from: left    to: bottom  line: (path: square, corners: rounded)  style: alert
+edge  push -> phone             straight up                   style: alert

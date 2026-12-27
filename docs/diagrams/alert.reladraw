@@ -1,0 +1,39 @@
+// From a waiting question to an answer. Time runs down.
+diagram  title: "What happens when omp needs an answer"
+
+style  dim      text: (color: theme-muted, size: small)
+style  finding  fill: theme-primary-subtle                    border: #3f9a5a  line: #3f9a5a
+style  talking  border: (color: #4f8fe0, thickness: thick)    line: #4f8fe0
+style  alert    border: #d2904e                               line: #d2904e
+style  step     text: (size: small)
+style  reply    line: (color: #3f9a5a, pattern: dashed)
+style  life     line: (color: theme-border, thickness: thin)
+default edge  text: (size: small, color: theme-text)
+
+node  omp      "omp / [dim]in the terminal[/dim]"              width: 16                          height: 5  style: talking
+node  gateway  "omp-gatewayd / [dim]behind Tailscale[/dim]"    center 23 right of omp center      width: 16  height: 5       style: finding
+node  push     "Browser push / [dim]Apple, Google, ...[/dim]"  center 23 right of gateway center  width: 16  height: 5       style: alert
+node  app      "OMP Sessions / [dim]on the phone[/dim]"        center 19 right of push center     width: 16  height: 5       style: finding
+
+guide point  omp_end      44 below omp bottom-center
+guide point  gateway_end  44 below gateway bottom-center
+guide point  push_end     44 below push bottom-center
+guide point  app_end      44 below app bottom-center
+edge  o omp -- omp_end          from: bottom-center  style: life
+edge  g gateway -- gateway_end  from: bottom-center  style: life
+edge  p push -- push_end        from: bottom-center  style: life
+edge  a app -- app_end          from: bottom-center  style: life
+
+guide point  gap_one  between omp and gateway
+guide point  gap_two  between gateway and push
+
+node  waits  "waits for approval / or an answer"  on o at 10/120  style: step  fill: theme-page
+edge  g -> o  "poll, every 10 s" (above edge)         from: at 25/120  to: at 25/120  style: finding
+edge  o -> g  "input needed, kind only" (above edge)  from: at 35/120  to: at 35/120  style: reply
+edge  g -> p  "alert, no text or link" (above edge)   from: at 45/120  to: at 45/120  style: alert
+edge  p -> a  "notification" (above edge)             from: at 52/120  to: at 52/120  style: alert
+node  tap  "you tap it"  on a at 62/120  style: step  fill: theme-page
+edge  a -> g  "still waiting?" (above edge, x even with gap_two)          from: at 75/120   to: at 75/120   style: finding
+edge  g -> a  "yes, one new link" (above edge, x even with gap_two)       from: at 85/120   to: at 85/120   style: reply
+edge  a -> o  "your answer, encrypted" (above edge, x even with gap_one)  from: at 100/120  to: at 100/120  style: talking
+edge  g -> p  "clear the alert" (above edge)                              from: at 110/120  to: at 110/120  style: alert

@@ -29,31 +29,12 @@ Finding a session and using a session travel over different networks.
 - **Directory path:** phone to gateway, over Tailscale. It carries the session list and one link per tap.
 - **Session path:** phone to OMP, through OMP's relay. It carries the encrypted conversation. The gateway is not on this path.
 
-```mermaid
-flowchart TB
-    subgraph phone["Phone"]
-        pwa["OMP Sessions web app"]
-    end
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/overview-dark.svg">
+  <img src="diagrams/overview-light.svg" alt="Two lanes join the phone and the computer. On the left, the session list and one link per tap go through your tailnet and Tailscale Serve to omp-gatewayd, which reads local discovery every 10 seconds. On the right, the encrypted conversation goes through the OMP relay straight to omp, which publishes itself to local discovery. Alerts go from omp-gatewayd through a browser push service to the phone.">
+</picture>
 
-    subgraph computer["Your computer, one OS user"]
-        serve["Tailscale Serve<br/>HTTPS 443 or 8443"]
-        gateway["omp-gatewayd<br/>127.0.0.1:4317"]
-        discovery["Discovery files and<br/>per-session sockets"]
-        omp["omp in a terminal"]
-        serve --> gateway
-        gateway -->|"reads every 10 s"| discovery
-        omp -->|"publishes"| discovery
-    end
-
-    relay["OMP relay<br/>sees ciphertext only"]
-    push["Browser push service"]
-
-    pwa -->|"1. List and launch, over the tailnet"| serve
-    pwa <-->|"2. Encrypted session"| relay
-    relay <-->|"2. Encrypted session"| omp
-    gateway -.->|"Alerts"| push
-    push -.-> pwa
-```
+Green is the directory path, blue is the session path, and orange is alerts.
 
 The split has two consequences worth remembering:
 
@@ -86,30 +67,10 @@ Only interactive sessions share themselves. Headless runs such as `omp -p` do no
 
 ### 4.2 You open a session
 
-```mermaid
-sequenceDiagram
-    actor You
-    participant App as OMP Sessions
-    participant Serve as Tailscale Serve
-    participant GW as omp-gatewayd
-    participant OMP as omp
-    participant Relay as OMP relay
-
-    You->>App: Tap Control
-    App->>Serve: POST launch (mode, generation)
-    Serve->>GW: Forward with verified login
-    GW->>GW: Check login, origin, rate limit, generation
-    GW->>OMP: Ask for one link, same generation
-    OMP-->>GW: Link
-    GW-->>App: Link, no-store
-    Note over GW: Link is not kept
-    App->>Relay: Join room, key stays in page memory
-    Relay->>OMP: Sealed frames
-    OMP-->>App: Transcript and live events, sealed
-    You->>App: Send a prompt
-    App->>OMP: Sealed prompt, through the relay
-    Note over OMP: Tools run on the computer
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/open-session-dark.svg">
+  <img src="diagrams/open-session-light.svg" alt="You tap Control. OMP Sessions sends the session and generation to omp-gatewayd, which checks login, origin, rate and generation, asks omp for one link, and returns it without storing it. OMP Sessions and omp then exchange encrypted traffic through the OMP relay. Tools run on your computer.">
+</picture>
 
 `generation` is OMP's counter for a session being replaced. A card that is out of date fails with `409 generation_mismatch` instead of opening a different session.
 
@@ -117,43 +78,19 @@ sequenceDiagram
 
 ### 4.3 OMP needs an answer
 
-```mermaid
-sequenceDiagram
-    participant OMP as omp
-    participant GW as omp-gatewayd
-    participant Push as Browser push service
-    participant App as OMP Sessions
-    actor You
-
-    OMP->>OMP: Waits for an approval or a question
-    GW->>OMP: Poll
-    OMP-->>GW: Input required, kind only
-    GW->>Push: Encrypted alert, no prompt text or link
-    Push->>App: Wake the service worker
-    App->>You: Notification
-    You->>App: Tap
-    App->>GW: Is this request still waiting?
-    GW-->>App: Yes, with a fresh link
-    You->>OMP: Answer, through the relay
-    GW->>Push: Clear the alert
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/alert-dark.svg">
+  <img src="diagrams/alert-light.svg" alt="omp waits for an approval or an answer. omp-gatewayd learns this from its next poll and sends an alert without text or link through the browser push service. You tap the notification, OMP Sessions checks that the request is still waiting and gets one new link, and your encrypted answer goes to omp. The gateway then clears the alert.">
+</picture>
 
 Other dialogs, such as pickers, stay in the list without an alert. On iPhone and iPad, alerts need **OMP Sessions** to be opened from the Home Screen.
 
 ### 4.4 Life of a card
 
-```mermaid
-stateDiagram-v2
-    [*] --> Listed: Poll finds the session
-    Listed --> NeedsYou: OMP waits for input
-    NeedsYou --> Listed: Answered or withdrawn
-    Listed --> Retained: Poll times out
-    NeedsYou --> Retained: Poll times out
-    Retained --> Listed: Poll succeeds
-    Retained --> [*]: 35 s without an answer
-    Listed --> [*]: Session exits
-    NeedsYou --> [*]: Session exits
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/card-life-dark.svg">
+  <img src="diagrams/card-life-light.svg" alt="A session found by a poll is listed. It moves to Needs you when omp needs input and back when answered. If a poll times out, the card is kept with its last known details until a poll succeeds, or removed after 35 seconds with no answer. A session that exits is removed.">
+</picture>
 
 ## 5. Security model
 
@@ -179,16 +116,10 @@ Limits to accept before using it:
 
 ## 6. Deployment
 
-```mermaid
-flowchart TB
-    login["You log in to the computer"] --> service["OS starts omp-gatewayd"]
-    tailscale["Tailscale starts, at login or by hand"] --> mapping["Saved Serve mapping is active again"]
-    service --> ready["List is reachable"]
-    mapping --> ready
-    run["You run omp"] --> shared["Session shares itself"]
-    shared --> card["Card appears on the phone"]
-    ready --> card
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/startup-dark.svg">
+  <img src="diagrams/startup-light.svg" alt="Logging in starts omp-gatewayd. Starting Tailscale, at login or by hand, reactivates the saved Serve mapping. Running omp makes the session share itself. With all three, the session is on your phone.">
+</picture>
 
 One-time setup:
 
@@ -261,3 +192,15 @@ The reasoning behind each accepted decision is recorded in [Architectural decisi
 | Alert lifetime at the push service | 5 minutes |
 | Loopback port | `4317` |
 | Minimum stock OMP | `18.1.20` |
+
+## 11. Editing the diagrams
+
+The diagrams are written in [reladraw](https://github.com/reladraw/reladraw) 0.40.0. GitHub does not draw that format, so each source in `docs/diagrams`, such as [`overview.reladraw`](diagrams/overview.reladraw), sits beside the SVGs rendered from it. After changing a source, render it again from that folder:
+
+```sh
+for f in *.reladraw; do
+  for theme in dark light; do
+    npx reladraw@0.40.0 render "$f" --theme "$theme" -o "${f%.reladraw}-$theme.svg"
+  done
+done
+```

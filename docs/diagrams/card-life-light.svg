@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="307" viewBox="0 0 1020 307" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', 'Liberation Mono', 'Courier New', monospace" font-size="14px">
+  <title>Life of a session card</title>
+  <defs>
+    <marker id="r792306df-arrow-7c83a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c83a0"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1020" height="307" fill="#ffffff"/>
+  <path d="M180 40 H636 a8 8 0 0 1 8 8 V136 a8 8 0 0 1 -8 8 H180 a8 8 0 0 1 -8 -8 V48 a8 8 0 0 1 8 -8 Z" fill="#f6f7fa" stroke="#dcdfe7"/>
+  <text x="186" y="68.4" fill="#1f2328" text-anchor="start">On the list</text>
+  <path d="M194 83 H322 a8 8 0 0 1 8 8 V122 a8 8 0 0 1 -8 8 H194 a8 8 0 0 1 -8 -8 V91 a8 8 0 0 1 8 -8 Z" fill="#cedfd0" stroke="#3f9a5a"/>
+  <text x="258" y="111.4" fill="#1f2328" text-anchor="middle">Listed</text>
+  <path d="M494 83 H622 a8 8 0 0 1 8 8 V122 a8 8 0 0 1 -8 8 H494 a8 8 0 0 1 -8 -8 V91 a8 8 0 0 1 8 -8 Z" fill="#eef0f7" stroke="#d2904e"/>
+  <text x="558" y="111.4" fill="#1f2328" text-anchor="middle">Needs you</text>
+  <path d="M40 106.5 A12 14 0 1 0 64 106.5 A12 14 0 1 0 40 106.5 Z" fill="#1f2328" stroke="#8a90a8"/>
+
+  <path d="M796 60.5 H972 a8 8 0 0 1 8 8 V115.5 a8 8 0 0 1 -8 8 H796 a8 8 0 0 1 -8 -8 V68.5 a8 8 0 0 1 8 -8 Z" fill="#eef0f7" stroke="#8a90a8"/>
+  <text x="884" y="88.9" fill="#1f2328" text-anchor="middle">Kept for now</text>
+  <text x="884" y="105.7" fill="#6e7781" font-size="12px" text-anchor="middle">last known details</text>
+  <path d="M811.5 219.5 H956.5 A23.5 23.5 0 0 1 956.5 266.5 H811.5 A23.5 23.5 0 0 1 811.5 219.5 Z" fill="#eef0f7" stroke="#8a90a8"/>
+  <text x="884" y="247.9" fill="#1f2328" text-anchor="middle">Removed</text>
+  <line x1="64" y1="106.5" x2="186" y2="106.5" stroke="#7c83a0" stroke-width="1.6" marker-end="url(#r792306df-arrow-7c83a0)"/>
+  <rect x="81.67" y="84.5" width="46" height="16" fill="#ffffff"/>
+  <g font-size="12px">
+  <text x="104.67" y="96.7" fill="#1f2328" text-anchor="middle">found</text>
+  </g>
+  <line x1="330" y1="94.5" x2="486" y2="94.5" stroke="#7c83a0" stroke-width="1.6" marker-end="url(#r792306df-arrow-7c83a0)"/>
+  <rect x="349" y="72.5" width="118" height="16" fill="#f6f7fa"/>
+  <g font-size="12px">
+  <text x="408" y="84.7" fill="#1f2328" text-anchor="middle">omp needs input</text>
+  </g>
+  <line x1="486" y1="118.5" x2="330" y2="118.5" stroke="#7c83a0" stroke-width="1.6" marker-end="url(#r792306df-arrow-7c83a0)"/>
+  <rect x="374" y="124.5" width="68" height="16" fill="#f6f7fa"/>
+  <g font-size="12px">
+  <text x="408" y="136.7" fill="#1f2328" text-anchor="middle">answered</text>
+  </g>
+  <line x1="644" y1="80" x2="788" y2="80" stroke="#7c83a0" stroke-width="1.6" marker-end="url(#r792306df-arrow-7c83a0)"/>
+  <rect x="660.5" y="58" width="111" height="16" fill="#ffffff"/>
+  <g font-size="12px">
+  <text x="716" y="70.2" fill="#1f2328" text-anchor="middle">poll times out</text>
+  </g>
+  <line x1="788" y1="104" x2="644" y2="104" stroke="#7c83a0" stroke-width="1.6" marker-end="url(#r792306df-arrow-7c83a0)"/>
+  <rect x="664" y="110" width="104" height="16" fill="#ffffff"/>
+  <g font-size="12px">
+  <text x="716" y="122.2" fill="#1f2328" text-anchor="middle">poll succeeds</text>
+  </g>
+  <line x1="884" y1="123.5" x2="884" y2="219.5" stroke="#7c83a0" stroke-width="1.6" marker-end="url(#r792306df-arrow-7c83a0)"/>
+  <rect x="885" y="155.5" width="75" height="32" fill="#ffffff"/>
+  <g font-size="12px">
+  <text x="922.5" y="167.7" fill="#1f2328" text-anchor="middle">35 s with</text>
+  <text x="922.5" y="183.7" fill="#1f2328" text-anchor="middle">no answer</text>
+  </g>
+  <path d="M 408 144 L 408 223 C 408 234.05, 416.95 243, 428 243 L 788 243" fill="none" stroke="#7c83a0" stroke-width="1.6" marker-end="url(#r792306df-arrow-7c83a0)"/>
+  <rect x="546" y="221" width="104" height="16" fill="#ffffff"/>
+  <g font-size="12px">
+  <text x="598" y="233.2" fill="#1f2328" text-anchor="middle">session exits</text>
+  </g>
+</svg>
