@@ -46,11 +46,11 @@ Qualified attention and lifecycle scope covers the Mac-guest new-generation, for
 
 Stock mainline OMP `>= 18.1.20` ([PR #11908](https://github.com/can1357/oh-my-pi/pull/11908), commit `4999b98bd5`) is the minimum supported OMP version: set `collab.autoStart` ([Operator settings](OMP_INTEGRATION.md#1-operator-settings)) and start participating sessions with plain `omp`.
 
-The engineering host baseline is `v19.8.2` in [`UPSTREAM.lock.json`](../UPSTREAM.lock.json). The embedded browser client independently pins `v19.8.2` source (`@oh-my-pi/collab-web` `16.3.6`, `@oh-my-pi/pi-wire` `19.8.2`) in [`packages/collab-client`](../packages/collab-client/README.md). The qualified host baseline is in the matrix below.
+The engineering host baseline is `v19.9.0` in [`UPSTREAM.lock.json`](../UPSTREAM.lock.json). The embedded browser client independently pins `v19.9.0` source (`@oh-my-pi/collab-web` `16.3.6`, `@oh-my-pi/pi-wire` `19.9.0`) in [`packages/collab-client`](../packages/collab-client/README.md). The qualified host baseline is in the matrix below.
 
 Under registry v1, the gateway validates only the fields it reads and ignores unknown additive fields ([ADR-028](DECISIONS.md#adr-028--consume-mainline-omp-discovery-and-resolve-capabilities-only-at-launch)); a registry major bump or a changed type on a consumed field requires a gateway update.
 
-Upstream reviews across OMP releases through `v19.8.2` verified that registry v1, the discovery file format and native IPC query contract, `COLLAB_PROTO` 3, the relay envelope layout, and `collab.autoStart` match this contract ([Baseline review record](UPSTREAM_STRATEGY.md#baseline-review-record)). The embedded client preserves non-UTF-8 byte arrays in bash `details.trace` without rendering shell trace visualizations, and adapts single-message `wait` results from pre-`v18.17.0` OMP hosts.
+Upstream reviews across OMP releases through `v19.9.0` verified that registry v1, the discovery file format and native IPC query contract, `COLLAB_PROTO` 3, the relay envelope layout, and `collab.autoStart` match this contract ([Baseline review record](UPSTREAM_STRATEGY.md#baseline-review-record)). The embedded client preserves non-UTF-8 byte arrays in bash `details.trace` without rendering shell trace visualizations, and adapts single-message `wait` results from pre-`v18.17.0` OMP hosts.
 
 The [POSIX canary](LIFECYCLE_BRANCH_RESUME.md#daily-upstream-canary) checks the in-place rewinds of current OMP (from 19.4.9) by the ancestry of the next prompt, since OMP 19.7.0 no longer prints a rewind status. OMP 19.2.0 through 19.4.8 rewound into a new session; the canary no longer accepts that.
 
@@ -59,6 +59,8 @@ The daily canary, which installs npm `latest`, passed every Linux stage and ever
 From OMP `v19.2.0` through `v19.4.8`, a successful rewind created a new session and rotated the collaboration generation instead of keeping the room open; `v19.4.9` returned to in-place rewinds. The canary's Linux `branch-rewind` failures since `v19.2.1` and Windows `publish` timeouts since `v19.4.2` were harness artifacts fixed in #703; the pull-request canary at `108371f8` (run 47678502596) installed 19.4.6 and passed all eleven Linux stages and every supported Windows stage, with `new-generation`, `fork` and `branch-rewind` the stages Windows skips by design. This source refresh does not qualify the new baseline on any platform.
 
 The `v19.8.2` [daily canary run 50323146772](https://github.com/carrythroughsystems/omp-session-gateway/actions/runs/50323146772) passed its Windows lane and failed at Linux `branch-rewind` with the status-line harness. With the ancestry check from #729, the pull-request canary ([run 50344874067](https://github.com/carrythroughsystems/omp-session-gateway/actions/runs/50344874067)) installed 19.8.2 and passed all eleven Linux stages and every supported Windows stage. The optional registry `inputKind` field and optional relay fields do not require a host upgrade at the `18.1.20` floor; the embedded client still omits the transcript-rewrite request fields ([OMP integration](OMP_INTEGRATION.md#additive-activity-compatibility)).
+
+On 2026-12-29, the exact-version [Upstream OMP canary (run 52658640886)](https://github.com/carrythroughsystems/omp-session-gateway/actions/runs/52658640886) passed its Linux and Windows lanes on OMP `19.9.0`. This is **Tested** evidence, not release qualification.
 
 <!-- release-generate:qualification:start -->
 | Surface | Current contract | Qualification |
@@ -456,6 +458,39 @@ These are developer-workstation observations, not a CI lane or release qualifica
 **Qualified** status. Not established: an end-to-end gateway creation request on `0.9.60`,
 creation while Tern's session daemon runs with no window open, and a window showing a remote
 host's session ([#671](https://github.com/carrythroughsystems/omp-session-gateway/issues/671)).
+
+<a id="tern-107-hibernation-observation"></a>
+### 2026-12-29 Tern 1.0.7 hibernation observation
+
+Tern `1.0.6` turned **Hibernate idle panes** on by default on macOS and Linux. Probes on one macOS
+(Apple silicon) developer workstation used Tern `1.0.7` (`e66a2e0`) and stock OMP `19.8.16` with a
+synthetic key, in a Tern session daemon and an OMP home of their own. The daemon held one Tern
+session and no window was open. The idle limits were 1 minute instead of the default 60.
+
+- **Gateway creation:** a development gateway that makes the
+  [keep-awake call](DECISIONS.md#2026-12-29-amendment--keep-created-tabs-awake) listed two sessions:
+  one started by hand with `tern new tab`, and one created through
+  `POST /api/v1/session-creations`, which reached `ready`. Only the created pane reported
+  `keep_awake: true`. The hand-started session left the list about two minutes into the run, and
+  its pane reported `hibernated: true`. Ninety seconds later the created session was still listed
+  and its pane awake.
+- **Waiting session:** a session with an open question stayed listed for the 90 seconds observed
+  after an idle session beside it had left the list. Neither was exempt.
+- **Older CLI:** with `tern.executable` set to Tern `0.9.30` and the `1.0.7` daemon running, creation
+  still reached `ready`, the pane was not exempt, and the daemon logged `tern.keep_awake_refused`
+  once.
+- **`tern keep-awake BLOCK on`:** exits `0`, can be repeated, and accepts `--window KEY` before the
+  block. An unknown block or window exits `1`. Tern `0.9.30` has no such command and exits `2`.
+- **Inspection:** `tern inspect --json` still parses. It now also reports `hibernated`,
+  `keep_awake`, and `can_sleep` on each pane; the gateway reads none of them. A sleeping pane's
+  block keeps `exited: null`, so the gateway does not take it for an ended command.
+- **No Tern session:** `tern new tab` failed in a daemon that held no Tern session, which the
+  gateway's CLI adapter reports as an unknown start (`outcome_unknown`).
+
+These are developer-workstation observations, not a CI lane or release qualification
+([Status vocabulary](#status-vocabulary)); they add no **Tested**, **Supported**, or
+**Qualified** status. Not established: the default 60-minute limit, Linux, and a window showing a
+remote host's session ([#671](https://github.com/carrythroughsystems/omp-session-gateway/issues/671)).
 
 ## Device-cloud allocation observations
 

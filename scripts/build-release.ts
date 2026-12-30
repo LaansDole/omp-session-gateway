@@ -8,7 +8,7 @@ import geist from "../apps/web/src/fonts/geist/manifest.json";
 import nerdSymbols from "../apps/web/src/fonts/nerd-symbols/manifest.json";
 import packageManifest from "../package.json";
 
-export const PRODUCT_VERSION = "0.15.0";
+export const PRODUCT_VERSION = "0.16.0";
 const PINNED_BUN_VERSION = packageManifest.packageManager.replace(/^bun@/u, "");
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const defaultReleaseRoot = join(root, "dist", "release");
@@ -88,8 +88,8 @@ interface RuntimeLicenseMetadata {
 
 export const RUNTIME_LICENSES: Readonly<Record<string, RuntimeLicenseMetadata>> = {
   "@oh-my-pi/pi-wire": {
-    version: "19.8.2",
-    source: "https://github.com/can1357/oh-my-pi/tree/v19.8.2/packages/wire",
+    version: "19.9.0",
+    source: "https://github.com/can1357/oh-my-pi/tree/v19.9.0/packages/wire",
     licenseDeclared: "MIT",
     licenseConcluded: "MIT",
     copyrightText: "Copyright (c) 2025-2026 Can Bölük\nCopyright (c) 2026 Stencil Labs, Inc.",
